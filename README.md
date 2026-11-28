@@ -2,13 +2,17 @@
 
 **Freeform to Excalidraw converter and verified local archive. Your board. Your format.**
 
+[![CI](https://github.com/royalpinto007/boardeject/actions/workflows/ci.yml/badge.svg)](https://github.com/royalpinto007/boardeject/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/royalpinto007/boardeject)](https://github.com/royalpinto007/boardeject/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-264b36)](LICENSE) [![Live site](https://img.shields.io/badge/site-boardeject.dev-264b36)](https://boardeject.dev)
+
+[![BoardEject: export Freeform boards to Excalidraw or keep a verified archive](docs/site-preview.png)](https://boardeject.dev)
+
 Export Apple Freeform boards to editable Excalidraw files, or save a board as a verified local archive. Local-first with no account and no board uploads.
 
 [Live site](https://boardeject.dev) · [Export](https://boardeject.dev/#export) · [Archive](https://boardeject.dev/#archive) · [Open archive](https://boardeject.dev/open) · [Mac helper](https://boardeject.dev/mac-helper) · [Test a capture](https://boardeject.dev/test-capture) · [Sample output](examples/example.excalidraw)
 
 ![Move a shape, watch its connected arrow follow, then edit text](docs/demo.gif)
 
-_Genuine Freeform 4.5 selection through the localhost Mac helper to editable Excalidraw text. [Watch MP4](docs/demo.mp4) · [MIT license](LICENSE)_
+_A genuine Freeform 4.5 capture (two labelled shapes and a connector) imported through BoardEject's localhost helper bridge, then moved and edited in Excalidraw. [Watch MP4](docs/demo.mp4)_
 
 - **Keep editing:** supported shapes, text, tables, ink, and connectors become movable and editable Excalidraw elements.
 - **Stay private:** conversion runs in your browser. No account, board uploads, or cloud storage.
@@ -25,9 +29,13 @@ Keep your original board. Only a verified Freeform 4.5 subset is supported. See 
 3. Review the conversion report and preview.
 4. Download the `.excalidraw` file.
 
-No Mac handy? Use **Try example board** on the site, or test an existing `.boardeject` file in the [Capture Tester](https://boardeject.dev/test-capture).
+No Mac handy? Use **Try example** on the site, or test an existing `.boardeject` file in the [Capture Tester](https://boardeject.dev/test-capture).
 
 ### Local archive
+
+![Scan Freeform, create a selected-board archive and verify it](docs/archive-demo.gif)
+
+_Genuine Freeform 4.5 board catalog and archive captured on macOS, shown through the localhost helper bridge. [Watch MP4](docs/archive-demo.mp4)_
 
 1. Open BoardEject with the helper running and click **Scan Freeform**.
 2. Choose a board and click **Create local archive**.
@@ -55,7 +63,7 @@ Verified scope for v0.0.5:
 - Supported: shapes, text, tables, images with mask/shadow subset, ink, two-shape connectors, and nested-group subset from genuine Freeform 4.5 captures.
 - Not supported: arbitrary version-7 boards, PDF input, restore or write-back, iCloud edits, table merge/rotation, exact fonts and mixed-style rendering.
 - iPad Pencil pressure and erased-ink round trips remain unverified in [#20](https://github.com/royalpinto007/boardeject/issues/20).
-- Mac helper is ad-hoc signed, not Apple-notarized. One-time Gatekeeper approval is required. See [guide](docs/guide.md#install-the-mac-helper).
+- Mac helper requires macOS 13 or newer (Apple silicon or Intel). It is ad-hoc signed, not Apple-notarized. One-time Gatekeeper approval is required. See [guide](docs/guide.md#install-the-mac-helper).
 
 Full boundaries and evidence: [fidelity report](docs/fidelity.md). Privacy: [Privacy](https://boardeject.dev/privacy) · [Terms](https://boardeject.dev/terms).
 
@@ -68,7 +76,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:5190 and choose **Try example board**.
+Open http://127.0.0.1:5190 and choose **Try example**.
 
 Checks:
 
@@ -79,6 +87,18 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+Browser checks run against `npm run preview` (needs `pip install playwright` and `playwright install chrome chromium webkit firefox`):
+
+```sh
+python3 scripts/browser_check.py            # example import, drag, connector follow, text edit
+python3 scripts/capture_browser_check.py    # genuine native captures in the Capture Tester
+node --experimental-strip-types scripts/explorer-fixtures.ts
+python3 scripts/explorer_browser_check.py   # Archive Explorer
+python3 scripts/site_matrix_check.py webkit # every page at phone, tablet and desktop sizes
+```
+
+CI runs all of these, plus the macOS helper build. Helper packaging (`Package macOS helper`) and real-Freeform validation (`Freeform UI capture experiment`) are manual workflows on hosted macOS runners.
 
 ## Contributing
 
