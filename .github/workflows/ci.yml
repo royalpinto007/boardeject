@@ -26,7 +26,7 @@ jobs:
       - name: Install browser test tools
         run: |
           python3 -m pip install playwright
-          python3 -m playwright install --with-deps chrome
+          python3 -m playwright install --with-deps chrome chromium webkit firefox
       - name: Browser import and capture checks
         run: |
           npm run preview > "$RUNNER_TEMP/boardeject-preview.log" 2>&1 &
@@ -40,6 +40,9 @@ jobs:
           python3 scripts/capture_browser_check.py
           node --experimental-strip-types scripts/explorer-fixtures.ts
           python3 scripts/explorer_browser_check.py
+          for engine in chromium webkit firefox; do
+            python3 scripts/site_matrix_check.py "$engine"
+          done
       - run: npm audit --audit-level=moderate
   helper-compile:
     runs-on: macos-latest
