@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright, expect
 
 parser = argparse.ArgumentParser()
 parser.add_argument("archive", type=Path)
-parser.add_argument("--url", default=os.environ.get("BOARDEJECT_TEST_URL", "http://127.0.0.1:4190"))
+parser.add_argument("--url", default=os.environ.get("BOARDEJECT_TEST_URL", "http://127.0.0.1:5190"))
 args = parser.parse_args()
 with ZipFile(args.archive) as archive:
     manifest = json.loads(archive.read("manifest.json"))

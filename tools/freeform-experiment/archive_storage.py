@@ -586,7 +586,7 @@ try:
     preview_process = None
     try:
         if not site_url:
-            demo_url = "http://127.0.0.1:4190"
+            demo_url = "http://127.0.0.1:5190"
             preview_process = subprocess.Popen(
                 ["npm", "run", "preview", "--", "--strictPort"],
                 stdout=subprocess.PIPE,

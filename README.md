@@ -88,7 +88,7 @@ npm test
 npm run build
 ```
 
-Browser checks run against `npm run preview` (needs `pip install playwright` and `playwright install chrome chromium webkit firefox`):
+After building, stop the dev server and start `npm run preview` on port 5190. Run the browser checks from a second terminal with Python Playwright and its browsers installed (`pip install playwright` and `playwright install chrome chromium webkit firefox`).
 
 ```sh
 python3 scripts/browser_check.py            # example import, drag, connector follow, text edit

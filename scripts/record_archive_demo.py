@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 parser = argparse.ArgumentParser()
 parser.add_argument("--replace", action="store_true")
 parser.add_argument("--output-dir", default="docs")
-parser.add_argument("--base-url", default="http://127.0.0.1:4190")
+parser.add_argument("--base-url", default="http://127.0.0.1:5190")
 parser.add_argument("--board-name")
 args = parser.parse_args()
 docs = Path(args.output_dir)

@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright
 
-BASE = os.environ.get("BOARDEJECT_TEST_URL", "http://127.0.0.1:4190").rstrip("/")
+BASE = os.environ.get("BOARDEJECT_TEST_URL", "http://127.0.0.1:5190").rstrip("/")
 def hosting_script(response):
     url = urlparse(response.url)
     return response.request.method == "GET" and url.scheme == "https" and url.hostname == "static.cloudflareinsights.com" and url.path.startswith("/beacon.min.js/")

@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser()
 parser.add_argument("archive", type=Path)
-parser.add_argument("--url", default="http://127.0.0.1:4190")
+parser.add_argument("--url", default="http://127.0.0.1:5190")
 parser.add_argument("--output", type=Path, required=True)
 args = parser.parse_args()
 args.output.mkdir(parents=True, exist_ok=True)

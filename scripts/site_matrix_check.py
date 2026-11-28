@@ -10,7 +10,7 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
-BASE = os.environ.get("BOARDEJECT_TEST_URL", "http://127.0.0.1:4190").rstrip("/")
+BASE = os.environ.get("BOARDEJECT_TEST_URL", "http://127.0.0.1:5190").rstrip("/")
 ENGINE = sys.argv[1] if len(sys.argv) > 1 else "chromium"
 PAGES = [
     "/",

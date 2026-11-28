@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZipFile
 from playwright.sync_api import sync_playwright, expect
 
-BASE = os.environ.get("BOARDEJECT_TEST_URL", "http://127.0.0.1:4190").rstrip("/")
+BASE = os.environ.get("BOARDEJECT_TEST_URL", "http://127.0.0.1:5190").rstrip("/")
 FIXTURES = Path("test-results/explorer")
 
 with sync_playwright() as p:

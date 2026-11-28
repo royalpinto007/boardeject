@@ -13,7 +13,7 @@ from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_pla
 parser = argparse.ArgumentParser()
 parser.add_argument("--replace", action="store_true")
 parser.add_argument("--output-dir", default="docs")
-parser.add_argument("--base-url", default="http://127.0.0.1:4190")
+parser.add_argument("--base-url", default="http://127.0.0.1:5190")
 parser.add_argument("--capture-file")
 parser.add_argument("--restore-helper")
 parser.add_argument("--copy-freeform-selection", action="store_true")

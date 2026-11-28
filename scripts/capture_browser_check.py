@@ -4,7 +4,7 @@ from browser_check import hosting_script
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-base = os.environ.get("BOARDEJECT_TEST_URL", "http://127.0.0.1:4190").rstrip("/")
+base = os.environ.get("BOARDEJECT_TEST_URL", "http://127.0.0.1:5190").rstrip("/")
 with sync_playwright() as p:
     browser = p.chromium.launch(channel="chrome", headless=True)
     page = browser.new_page(viewport={"width": 1280, "height": 900}, accept_downloads=True)
