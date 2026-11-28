@@ -35,7 +35,7 @@ on:
       runner:
         description: Hosted macOS image used for version provenance
         type: choice
-        options: [macos-latest, macos-15-intel, macos-14]
+        options: [macos-latest, macos-15-intel, macos-15]
         default: macos-latest
       site_url:
         description: Optional deployed site for archive production validation

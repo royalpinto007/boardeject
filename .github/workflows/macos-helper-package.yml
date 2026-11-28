@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   package:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v7
         with:
@@ -100,7 +100,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-14
+          - runner: macos-15
             artifact: BoardEject-macOS-arm64
             archive: BoardEject-macOS-arm64.dmg
             architecture: arm64
@@ -108,7 +108,7 @@ jobs:
             artifact: BoardEject-macOS-x86_64
             archive: BoardEject-macOS-x86_64.dmg
             architecture: x86_64
-          - runner: macos-14
+          - runner: macos-15
             artifact: BoardEject-macOS-universal
             archive: BoardEject-macOS.dmg
             architecture: universal
