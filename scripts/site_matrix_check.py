@@ -81,8 +81,9 @@ with sync_playwright() as playwright:
                 lambda response: response.status >= 400
                 and errors.append(f"{response.status} {response.url}"),
             )
-            page.goto(BASE + path, wait_until="networkidle")
-            page.wait_for_timeout(250)
+            page.goto(BASE + path, wait_until="load")
+            page.evaluate("document.fonts.ready")
+            page.wait_for_timeout(600)
             info = page.evaluate(INSPECT)
             if info["scrollWidth"] > info["width"]:
                 errors.append(f"horizontal overflow {info['overflowing']}")
@@ -95,7 +96,7 @@ with sync_playwright() as playwright:
             page.close()
         if width <= 900:
             page = context.new_page()
-            page.goto(BASE + "/", wait_until="networkidle")
+            page.goto(BASE + "/", wait_until="load")
             page.locator(".topbar-menu summary").click()
             if not page.locator(".topbar-menu nav a").first.is_visible():
                 problems.append(f"{device}: phone menu did not open")
