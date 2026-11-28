@@ -55,7 +55,7 @@ def mock_helper(route):
     if path == "/status":
         route.fulfill(json={"service": "boardeject-local-helper", "apiVersion": 1, "token": "browser-check-token", "localOnly": True}, headers=headers)
     elif path == "/boards/scan":
-        route.fulfill(json={"format": "boardeject.freeform-catalog", "boards": [{"id": "11111111-1111-1111-1111-111111111111", "displayName": "Product planning", "titleStatus": "verified", "objectCount": 37, "assetReferenceCount": 8}], "warnings": []}, headers=headers)
+        route.fulfill(json={"format": "boardeject.freeform-catalog", "boards": [{"id": "11111111-1111-1111-1111-111111111111", "displayName": "Product planning", "titleStatus": "verified", "objectCount": 37, "assetReferenceCount": 8, "modifiedAt": 812034256.48}], "warnings": []}, headers=headers)
     elif path == "/clipboard/capture":
         route.fulfill(body=CAPTURE, content_type="application/vnd.boardeject.clipboard+json", headers=headers)
     elif path == "/archives/create":
@@ -163,6 +163,9 @@ if __name__ == "__main__":
         assert clipboard_box and helper_box
         assert clipboard_box["y"] >= helper_box["y"] + helper_box["height"] + 8
         page.get_by_role("button", name="Scan Freeform").click()
+        board_row = page.get_by_role("button", name="Product planning")
+        # Freeform reports seconds since 2001-01-01; 812034256 is 25 September 2026.
+        assert "2026" in board_row.inner_text(), board_row.inner_text()
         page.get_by_role("button", name="Product planning").click()
         page.get_by_role("button", name="Create local archive").click()
         page.get_by_role("heading", name="Archive created").wait_for(timeout=3000)

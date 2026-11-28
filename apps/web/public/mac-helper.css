@@ -288,7 +288,9 @@
 }
 .helper-page .site-footer .brand {
   padding: 0;
+  color: #213c2f;
   font-size: 21px;
+  letter-spacing: -1.2px;
 }
 .helper-page .site-footer p {
   margin: 4px 0;
