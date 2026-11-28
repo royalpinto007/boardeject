@@ -109,7 +109,7 @@ with sync_playwright() as playwright:
         page.get_by_role("button", name="Import copied selection").click()
         try:
             page.get_by_role(
-                "heading", name=re.compile(r"[1-9][0-9]* editable elements")
+                "heading", name=re.compile(r"[1-9][0-9]* editable elements?")
             ).wait_for(timeout=30_000)
         except PlaywrightTimeoutError:
             evidence = Path(os.environ.get("CAPTURE_OUTPUT", "."))

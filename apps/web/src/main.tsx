@@ -720,7 +720,7 @@ function App() {
               </div>
               <h2>
                 {board.nodes.length
-                  ? `${board.nodes.length} editable elements`
+                  ? `${board.nodes.length} editable ${board.nodes.length === 1 ? "element" : "elements"}`
                   : "No safely convertible elements"}
               </h2>
             </div>

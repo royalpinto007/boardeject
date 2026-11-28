@@ -153,7 +153,7 @@ if __name__ == "__main__":
         assert page.locator('header a[href="/mac-helper"]').is_visible()
         assert page.locator("header .brand img").get_attribute("src") == "/favicon.svg"
         page.get_by_role("button", name="Import copied selection").click()
-        page.get_by_role("heading", name=re.compile(r"editable elements")).wait_for()
+        page.get_by_role("heading", name=re.compile(r"editable elements?")).wait_for()
         page.get_by_text("Capture inspected", exact=False).wait_for()
         fallback = page.get_by_text("Capture-file fallback", exact=True)
         assert fallback.is_visible()
