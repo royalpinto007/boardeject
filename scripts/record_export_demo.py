@@ -84,6 +84,9 @@ with tempfile.TemporaryDirectory(prefix="boardeject-export-demo-") as temporary:
                 capture_output=True,
                 text=True,
             )
+        page.locator("#export").scroll_into_view_if_needed()
+        page.evaluate("window.scrollBy(0, -90)")
+        page.wait_for_timeout(700)
         started = time.monotonic()
         page.get_by_role("button", name="Import copied selection").click()
         try:
@@ -95,26 +98,52 @@ with tempfile.TemporaryDirectory(prefix="boardeject-export-demo-") as temporary:
             (output / "failure.html").write_text(page.content())
             status = page.get_by_role("status").first.text_content() or "No status message."
             raise SystemExit(f"Clipboard import did not finish: {status}")
-        page.wait_for_timeout(900)
+        page.locator("#result").scroll_into_view_if_needed()
+        page.wait_for_timeout(1600)
         page.screenshot(path=str(output / "demo-poster.png"))
         page.get_by_role("button", name="Open in Excalidraw").click()
         page.wait_for_function("() => typeof window.boardejectSnapshot === 'function'")
         page.wait_for_timeout(900)
+        def screen(element_id, dx, dy):
+            return page.evaluate(
+                """({id, dx, dy}) => {
+                  const {elements, state} = window.boardejectSnapshot();
+                  const e = elements.find(candidate => candidate.id === id);
+                  return [(e.x + dx + state.scrollX) * state.zoom.value + state.offsetLeft,
+                          (e.y + dy + state.scrollY) * state.zoom.value + state.offsetTop];
+                }""",
+                {"id": element_id, "dx": dx, "dy": dy},
+            )
+
+        bound = page.evaluate("""() => {
+          const {elements} = window.boardejectSnapshot();
+          const arrow = elements.find(e => e.type === 'arrow' && e.startBinding);
+          return arrow ? arrow.startBinding.elementId : null;
+        }""")
+        if bound:
+            x, y = screen(bound, 12, 12)
+            page.mouse.move(x, y)
+            page.mouse.down()
+            for step in range(1, 61):
+                page.mouse.move(x, y + 70 * step / 60)
+                page.wait_for_timeout(25)
+            page.mouse.up()
+            page.wait_for_timeout(900)
+            page.mouse.click(1300, 820)
         text_id = page.evaluate("""() => {
           const text = window.boardejectSnapshot().elements.find(element => element.type === 'text');
           return text?.id;
         }""")
         if not text_id:
             raise SystemExit("The genuine capture did not produce editable text.")
-        point = page.evaluate("""id => {
-          const {elements, state} = window.boardejectSnapshot();
-          const element = elements.find(candidate => candidate.id === id);
-          return [(element.x + 20 + state.scrollX) * state.zoom.value + state.offsetLeft,
-                  (element.y + 15 + state.scrollY) * state.zoom.value + state.offsetTop];
-        }""", text_id)
-        page.mouse.dblclick(point[0], point[1])
+        for _ in range(2):
+            x, y = screen(text_id, 20, 12)
+            page.mouse.dblclick(x, y)
+            page.wait_for_timeout(200)
+            if page.locator("textarea").is_visible():
+                break
         page.locator("textarea").wait_for(state="visible")
-        page.keyboard.press("Meta+a")
+        page.keyboard.press("ControlOrMeta+a")
         page.keyboard.type("Still editable.", delay=55)
         page.keyboard.press("Escape")
         page.wait_for_timeout(1400)
