@@ -1,0 +1,227 @@
+/* Shared top navigation for every BoardEject page. */
+html {
+  scroll-padding-top: 84px;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  display: block;
+  background: rgb(246 245 240 / 82%);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid rgb(36 53 45 / 8%);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
+    Helvetica, Arial, sans-serif;
+}
+.topbar-inner {
+  max-width: 1328px;
+  margin: 0 auto;
+  padding: 12px 40px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.topbar .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #1d3127;
+  text-decoration: none;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  flex-shrink: 0;
+}
+.topbar .brand img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: auto;
+}
+.topbar-nav a,
+.topbar-menu nav a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #3f5446;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.topbar-nav a:hover,
+.topbar-menu nav a:hover {
+  background: rgb(38 75 54 / 7%);
+  color: #1d3127;
+}
+.topbar-nav a[aria-current="page"],
+.topbar-menu nav a[aria-current="page"] {
+  color: #1d3127;
+  background: rgb(38 75 54 / 9%);
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+.topbar-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #d3d8cc;
+  border-radius: 10px;
+  color: #24352d;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  background: rgb(255 254 250 / 70%);
+}
+.topbar-github:hover {
+  border-color: #aab5a4;
+}
+.topbar-github svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+.topbar-cta {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: #264b36;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px -8px rgb(38 75 54 / 70%);
+}
+.topbar-cta:hover {
+  background: #1d3b2a;
+}
+.topbar-cta .short {
+  display: none;
+}
+.topbar-menu {
+  display: none;
+  position: relative;
+}
+.topbar-menu summary {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 38px;
+  border: 1px solid #d3d8cc;
+  border-radius: 10px;
+  cursor: pointer;
+  list-style: none;
+  background: rgb(255 254 250 / 70%);
+}
+.topbar-menu summary::-webkit-details-marker {
+  display: none;
+}
+.topbar-menu summary span,
+.topbar-menu summary span::before,
+.topbar-menu summary span::after {
+  display: block;
+  width: 16px;
+  height: 1.6px;
+  border-radius: 2px;
+  background: #24352d;
+  transition: transform 0.2s ease;
+}
+.topbar-menu summary span {
+  position: relative;
+}
+.topbar-menu summary span::before,
+.topbar-menu summary span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+.topbar-menu summary span::before {
+  top: -5px;
+}
+.topbar-menu summary span::after {
+  top: 5px;
+}
+.topbar-menu[open] summary span {
+  background: transparent;
+}
+.topbar-menu[open] summary span::before {
+  transform: translateY(5px) rotate(45deg);
+}
+.topbar-menu[open] summary span::after {
+  transform: translateY(-5px) rotate(-45deg);
+}
+.topbar-menu nav {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  display: grid;
+  gap: 2px;
+  min-width: 220px;
+  padding: 8px;
+  border: 1px solid #dcdfd3;
+  border-radius: 14px;
+  background: #fffefa;
+  box-shadow: 0 24px 48px -20px rgb(29 49 39 / 45%);
+}
+.topbar-menu nav a {
+  padding: 11px 12px;
+  font-size: 15px;
+}
+@media (max-width: 900px) {
+  .topbar-nav {
+    display: none;
+  }
+  .topbar-menu {
+    display: block;
+  }
+  .topbar-inner {
+    padding: 10px 24px;
+    gap: 16px;
+  }
+}
+@media (max-width: 560px) {
+  .topbar-inner {
+    padding: 10px 16px;
+  }
+  .topbar-github {
+    display: none;
+  }
+  .topbar-cta .full {
+    display: none;
+  }
+  .topbar-cta .short {
+    display: inline;
+  }
+  .topbar .brand {
+    font-size: 19px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topbar-menu summary span,
+  .topbar-menu summary span::before,
+  .topbar-menu summary span::after {
+    transition: none;
+  }
+}

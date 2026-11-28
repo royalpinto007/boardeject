@@ -21,12 +21,6 @@ body:has(.landing) {
     var(--paper);
 }
 
-/* Header */
-.site-header {
-  position: relative;
-  z-index: 2;
-}
-
 /* Hero */
 .landing .product-hero {
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);

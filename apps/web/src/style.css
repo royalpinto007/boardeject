@@ -32,16 +32,6 @@ a {
   outline: 3px solid #3f7750;
   outline-offset: 5px;
 }
-.site-header {
-  max-width: 1328px;
-  margin: auto;
-  padding: 24px 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-}
 .brand {
   display: inline-flex;
   align-items: center;
@@ -57,23 +47,6 @@ a {
   display: block;
   width: 30px;
   height: 30px;
-  border-radius: 6px;
-}
-.site-header nav {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  font-size: 13px;
-  flex-wrap: wrap;
-}
-.site-header nav a {
-  color: #354d3f;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.site-header nav .nav-source {
-  padding: 11px 16px;
-  border: 1px solid #c6ccbf;
   border-radius: 6px;
 }
 .landing {
@@ -516,18 +489,8 @@ a {
   }
 }
 @media (max-width: 767px) {
-  .site-header {
-    padding: 20px 22px;
-  }
   .brand {
     font-size: 21px;
-  }
-  .site-header nav {
-    gap: 16px;
-    font-size: 12px;
-  }
-  .site-header nav .nav-source {
-    display: none;
   }
   .landing {
     padding: 0 22px;
@@ -589,9 +552,6 @@ a {
   }
 }
 @media (max-width: 390px) {
-  .site-header nav > a:first-child {
-    display: inline;
-  }
   .hero-actions {
     gap: 8px;
   }
@@ -1077,7 +1037,8 @@ a {
 .error-state p {
   max-width: 40ch;
 }
-.archive-demo-mode .site-header,
+.archive-demo-mode .topbar,
+.archive-demo-mode .cta-band,
 .archive-demo-mode .product-hero,
 .archive-demo-mode .product-card:first-child,
 .archive-demo-mode .trust-strip,
