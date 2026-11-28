@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import SiteHeader from "./site-header";
 import {
   EXPLORER_MAX_BYTES,
   safeDownloadName,
@@ -223,17 +224,7 @@ export default function ArchiveExplorer() {
       <a className="skip-link" href="#explorer" tabIndex={0}>
         Skip to content
       </a>
-      <header className="site-header">
-        <a className="brand" href="/">
-          <img src="/favicon.svg" width="30" height="30" alt="" />
-          BoardEject
-        </a>
-        <nav aria-label="Main navigation">
-          <a href="/#export">Export</a>
-          <a href="/#archive">Archive</a>
-          <a href="/mac-helper">Mac helper</a>
-        </nav>
-      </header>
+      <SiteHeader current="/open" />
       <main className="landing archive-explorer" id="explorer">
         <section className="archive-intro">
           <p className="eyebrow">Archive Explorer</p>

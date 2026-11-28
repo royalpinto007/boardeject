@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright
 
-BASE = os.environ.get("BOARDEJECT_TEST_URL", "http://127.0.0.1:4190").rstrip("/")
+BASE = os.environ.get("BOARDEJECT_TEST_URL", "http://127.0.0.1:5190").rstrip("/")
 def hosting_script(response):
     url = urlparse(response.url)
     return response.request.method == "GET" and url.scheme == "https" and url.hostname == "static.cloudflareinsights.com" and url.path.startswith("/beacon.min.js/")
@@ -153,7 +153,7 @@ if __name__ == "__main__":
         assert page.locator('header a[href="/mac-helper"]').is_visible()
         assert page.locator("header .brand img").get_attribute("src") == "/favicon.svg"
         page.get_by_role("button", name="Import copied selection").click()
-        page.get_by_role("heading", name=re.compile(r"editable elements")).wait_for()
+        page.get_by_role("heading", name=re.compile(r"editable elements?")).wait_for()
         page.get_by_text("Capture inspected", exact=False).wait_for()
         fallback = page.get_by_text("Capture-file fallback", exact=True)
         assert fallback.is_visible()

@@ -12,7 +12,7 @@ export default function Editor({
 }) {
   return (
     <div
-      style={{ position: "fixed", inset: 0, background: "#fff", zIndex: 10 }}
+      style={{ position: "fixed", inset: 0, background: "#fff", zIndex: 40 }}
     >
       <div
         style={{

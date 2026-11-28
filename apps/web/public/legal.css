@@ -12,21 +12,6 @@ main {
   margin: auto;
   padding: 24px;
 }
-header {
-  max-width: 1328px;
-  margin: auto;
-  padding: 24px 40px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-}
-header nav {
-  display: flex;
-  gap: 32px;
-  align-items: center;
-  font-size: 13px;
-}
 .brand {
   display: inline-flex;
   align-items: center;
@@ -35,15 +20,6 @@ header nav {
   font-weight: 750;
   letter-spacing: -1px;
   text-decoration: none;
-}
-header nav a {
-  color: #354d3f;
-  text-decoration: none;
-}
-header nav .nav-source {
-  padding: 11px 16px;
-  border: 1px solid #c6ccbf;
-  border-radius: 6px;
 }
 * {
   box-sizing: border-box;
@@ -58,17 +34,6 @@ main {
   max-width: 800px;
 }
 @media (max-width: 480px) {
-  header {
-    gap: 16px;
-    padding: 20px 22px;
-  }
-  header nav {
-    gap: 14px;
-    font-size: 12px;
-  }
-  header nav .nav-source {
-    display: none;
-  }
   main {
     padding-top: 24px;
   }

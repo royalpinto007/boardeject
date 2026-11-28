@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import SiteHeader from "./site-header";
 import type { Board } from "../../../packages/board-model/index";
 import { convert } from "../../../packages/excalidraw-converter/index";
 import "./capture-tester.css";
@@ -101,23 +102,7 @@ export default function CaptureTester() {
   }
   return (
     <>
-      <header className="site-header">
-        <a className="brand" href="/">
-          <img src="/favicon.svg" width="30" height="30" alt="" /> BoardEject
-        </a>
-        <nav aria-label="Main navigation">
-          <a href="/mac-helper">Mac helper</a>
-          <a href="/">Home</a>
-          <a
-            className="nav-source"
-            href="https://github.com/royalpinto007/boardeject"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub ↗
-          </a>
-        </nav>
-      </header>
+      <SiteHeader current="/test-capture" />
       <main className="capture-tester">
         <span className="preview-badge">Experimental / Capture Tester</span>
         <h1>Test a capture.</h1>

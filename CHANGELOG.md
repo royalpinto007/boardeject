@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Redesigned the website: illustrated hero, step-by-step export and archive cards, privacy cards, a visible support matrix and a closing call to action.
+- Added one shared sticky navigation to every page, with a no-JavaScript menu on phones; the Excalidraw editor now opens above it.
+- Fixed board modification dates in the archive list, which read Freeform's Apple reference-date timestamps as Unix time and showed 1995.
+- The conversion preview now draws ellipses and diamonds, and says "1 editable element" for single-element captures.
+- Re-recorded the export, archive and explorer demos and refreshed the social preview.
+- Moved helper packaging off the retired `macos-14` runner image; builds still target macOS 13.
+- Added a cross-browser page check (Chromium, WebKit, Firefox) at eight phone, tablet and desktop sizes to CI.
+
 ## 0.0.5 - 2026-09-25
 
 - Added Archive Explorer at `/open`: independently verify an existing `.boardejectarchive`, browse original assets, preview supported media, and download individual files or a ZIP of originals.

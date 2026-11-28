@@ -174,11 +174,6 @@
 .capture-report li {
   margin: 12px 0;
 }
-.site-header > a:last-child:not(.brand) {
-  color: #264b36;
-  font-size: 14px;
-  text-underline-offset: 4px;
-}
 .capture-report {
   padding: 32px;
   background: white;
