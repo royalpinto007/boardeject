@@ -13,6 +13,7 @@ import {
   saveArchive,
 } from "./local-helper";
 import "./style.css";
+import "./landing.css";
 import ArchiveExplorer from "./archive-explorer";
 Object.assign(window, { EXCALIDRAW_ASSET_PATH: "/vendor/excalidraw/" });
 const Editor = lazy(() => import("./editor"));
@@ -334,6 +335,165 @@ function LocalArchive() {
   );
 }
 
+function HeroBoard() {
+  return (
+    <div className="eject-stage" aria-hidden="true">
+      <div className="eject-board">
+        <div className="eject-board-bar">
+          <i />
+          <i />
+          <i />
+          <span>Project plan · Freeform</span>
+        </div>
+        <svg viewBox="0 0 440 280" className="eject-canvas">
+          <defs>
+            <marker
+              id="eject-arrow"
+              viewBox="0 0 10 10"
+              refX="8"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto-start-reverse"
+            >
+              <path d="M0 0L10 5L0 10z" fill="#4c6b55" />
+            </marker>
+          </defs>
+          <g className="eject-shape s1">
+            <rect
+              x="28"
+              y="34"
+              width="118"
+              height="66"
+              rx="12"
+              fill="#fffdf6"
+              stroke="#2f4f3a"
+              strokeWidth="1.6"
+            />
+            <text x="87" y="72" textAnchor="middle">
+              Research
+            </text>
+          </g>
+          <g className="eject-shape s2">
+            <rect
+              x="186"
+              y="34"
+              width="118"
+              height="66"
+              rx="33"
+              fill="#e3ecdc"
+              stroke="#2f4f3a"
+              strokeWidth="1.6"
+            />
+            <text x="245" y="72" textAnchor="middle">
+              Prototype
+            </text>
+          </g>
+          <g className="eject-shape s3">
+            <rect
+              x="186"
+              y="164"
+              width="118"
+              height="66"
+              rx="12"
+              fill="#fffdf6"
+              stroke="#2f4f3a"
+              strokeWidth="1.6"
+            />
+            <text x="245" y="202" textAnchor="middle">
+              Ship it
+            </text>
+          </g>
+          <path
+            d="M146 67H182"
+            stroke="#4c6b55"
+            strokeWidth="1.6"
+            fill="none"
+            markerEnd="url(#eject-arrow)"
+          />
+          <path
+            d="M245 100V160"
+            stroke="#4c6b55"
+            strokeWidth="1.6"
+            fill="none"
+            markerEnd="url(#eject-arrow)"
+          />
+          <g className="eject-shape s4">
+            <rect
+              x="330"
+              y="30"
+              width="86"
+              height="86"
+              fill="#f7dd84"
+              transform="rotate(4 373 73)"
+            />
+            <text x="373" y="68" textAnchor="middle" className="note">
+              Keep the
+            </text>
+            <text x="373" y="86" textAnchor="middle" className="note">
+              originals!
+            </text>
+          </g>
+          <path
+            className="eject-ink"
+            d="M40 210c22-26 44 22 66-4s40 10 58-6"
+            stroke="#b4563b"
+            strokeWidth="3"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <g className="eject-shape s5">
+            <rect
+              x="330"
+              y="160"
+              width="86"
+              height="72"
+              rx="8"
+              fill="#d9e2ea"
+              stroke="#5a6f80"
+              strokeWidth="1.2"
+            />
+            <path d="M342 220l18-22 14 14 10-10 20 18z" fill="#8aa1b3" />
+            <circle cx="398" cy="178" r="7" fill="#f2f5f7" />
+          </g>
+        </svg>
+      </div>
+      <div className="eject-file eject-file-edit">
+        <span className="eject-file-icon">✎</span>
+        <span>
+          <strong>board.excalidraw</strong>
+          <small>Editable · shapes, text, arrows</small>
+        </span>
+      </div>
+      <div className="eject-file eject-file-archive">
+        <span className="eject-file-icon">✓</span>
+        <span>
+          <strong>Project plan.boardejectarchive</strong>
+          <small>Verified · 10 files, 8 assets</small>
+        </span>
+      </div>
+    </div>
+  );
+}
+
+const steps = {
+  export: ["Copy in Freeform", "Import with the helper", "Edit in Excalidraw"],
+  archive: ["Scan your boards", "Create an archive", "Verify every file"],
+};
+
+function StepRail({ items }: { items: string[] }) {
+  return (
+    <ol className="step-rail">
+      {items.map((item, index) => (
+        <li key={item}>
+          <span>{index + 1}</span>
+          {item}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 function App() {
   const [board, setBoard] = useState<Board>();
   const [status, setStatus] = useState("");
@@ -454,7 +614,8 @@ function App() {
               Your Freeform boards, <span>actually yours.</span>
             </h1>
             <p className="intro">
-              Export to Excalidraw. Archive your originals.
+              Turn Apple Freeform boards into editable Excalidraw files, or keep
+              a verified archive with every original image and file.
             </p>
             <div className="actions hero-actions">
               <a className="button" href="#export">
@@ -464,28 +625,13 @@ function App() {
                 Archive a board <span>↓</span>
               </a>
             </div>
-            <p className="hero-note">Runs locally. No account. No uploads.</p>
+            <ul className="hero-note">
+              <li>Runs on your Mac</li>
+              <li>No account</li>
+              <li>No uploads</li>
+            </ul>
           </div>
-          <div className="hero-proof" aria-label="BoardEject output choices">
-            <div className="hero-file hero-file-source">
-              <span>Freeform</span>
-              <strong>Project plan</strong>
-              <small>18 objects</small>
-            </div>
-            <span className="hero-arrow">→</span>
-            <div className="hero-outputs">
-              <div className="hero-file">
-                <span>Editable</span>
-                <strong>.excalidraw</strong>
-                <small>Keep working</small>
-              </div>
-              <div className="hero-file">
-                <span>Verified</span>
-                <strong>.boardejectarchive</strong>
-                <small>Keep the originals</small>
-              </div>
-            </div>
-          </div>
+          <HeroBoard />
         </section>
 
         <section
@@ -497,6 +643,7 @@ function App() {
             <div className="product-card-copy">
               <h2>Export to Excalidraw.</h2>
               <p>Copy in Freeform, then import with the Mac helper.</p>
+              <StepRail items={steps.export} />
               <div className="actions">
                 <button onClick={importCopiedSelection} disabled={busy}>
                   {busy ? "Importing…" : "Import copied selection"}
@@ -558,6 +705,7 @@ function App() {
             <div className="product-card-copy">
               <h2>Archive your board.</h2>
               <p>Keep your board and original files in one verified archive.</p>
+              <StepRail items={steps.archive} />
               <p className="fine">
                 Freeform 4.5 verified. Restore is not supported.
               </p>
@@ -678,18 +826,44 @@ function App() {
             )}
           </section>
         )}
-        <section className="trust-strip" aria-label="Privacy guarantees">
-          <div>
-            <span>◎</span>
-            <strong>Stays on your device</strong>
-          </div>
-          <div>
-            <span>◇</span>
-            <strong>Useful output</strong>
-          </div>
-          <div>
-            <span>↗</span>
-            <strong>Open source</strong>
+        <section className="trust-strip" aria-labelledby="trust-title">
+          <h2 id="trust-title" className="section-title">
+            Built so your boards never leave.
+          </h2>
+          <div className="trust-grid">
+            <article>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+              <strong>Stays on your device</strong>
+              <p>
+                Conversion runs in your browser and a small helper on your Mac.
+                Nothing is uploaded, and there is no account.
+              </p>
+            </article>
+            <article>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20l4-1 11-11-3-3L5 16z" />
+                <path d="M14 7l3 3" />
+              </svg>
+              <strong>Useful output</strong>
+              <p>
+                Real Excalidraw shapes, text and connected arrows you can keep
+                editing, not a flattened picture.
+              </p>
+            </article>
+            <article>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 6l-5 6 5 6" />
+                <path d="M16 6l5 6-5 6" />
+              </svg>
+              <strong>Open source</strong>
+              <p>
+                MIT licensed. Read the code, check the archive format, or run it
+                yourself.
+              </p>
+            </article>
           </div>
         </section>
 
@@ -703,6 +877,22 @@ function App() {
             <p>
               Some elements are approximated or unsupported. Review your result.
             </p>
+          </div>
+          <div className="support-matrix">
+            <div>
+              <span className="pill ok">Supported</span>
+              <p>
+                Shapes, text, tables, images, ink, connectors and nested groups
+              </p>
+            </div>
+            <div>
+              <span className="pill approx">Approximated</span>
+              <p>Some styling, curved geometry and pen pressure</p>
+            </div>
+            <div>
+              <span className="pill no">Not supported</span>
+              <p>Restoring into Freeform, iCloud write-back, unknown schemas</p>
+            </div>
           </div>
           <details className="technical-details">
             <summary>View technical details</summary>
@@ -738,6 +928,26 @@ function App() {
               </a>
             </div>
           </details>
+        </section>
+        <section className="cta-band" aria-labelledby="cta-title">
+          <h2 id="cta-title">Get your boards out today.</h2>
+          <p>
+            Free, open source and local. Install the helper once, then export or
+            archive any board.
+          </p>
+          <div className="actions">
+            <a className="button" href="/mac-helper">
+              Get the Mac helper
+            </a>
+            <a
+              className="button secondary"
+              href="https://github.com/royalpinto007/boardeject"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View on GitHub ↗
+            </a>
+          </div>
         </section>
         <footer className="site-footer">
           <div>
