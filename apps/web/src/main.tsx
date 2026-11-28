@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import SiteHeader from "./site-header";
 import { createRoot } from "react-dom/client";
 import { exampleBoard } from "../../../examples/board";
 import type { Board } from "../../../packages/board-model/index";
@@ -17,6 +18,12 @@ import "./landing.css";
 import ArchiveExplorer from "./archive-explorer";
 Object.assign(window, { EXCALIDRAW_ASSET_PATH: "/vendor/excalidraw/" });
 const Editor = lazy(() => import("./editor"));
+
+// Freeform stores times as seconds since 2001-01-01 (Apple reference date).
+const APPLE_EPOCH_OFFSET = 978_307_200;
+function freeformDate(seconds: number) {
+  return new Date((seconds + APPLE_EPOCH_OFFSET) * 1000).toLocaleDateString();
+}
 
 type ArchiveStep =
   | "connecting"
@@ -231,7 +238,7 @@ function LocalArchive() {
                   <strong>{board.displayName}</strong>
                   <small>
                     {board.modifiedAt
-                      ? `Modified ${new Date(board.modifiedAt * 1000).toLocaleDateString()} · `
+                      ? `Modified ${freeformDate(board.modifiedAt)} · `
                       : ""}
                     {board.objectCount} objects · {board.assetReferenceCount}{" "}
                     assets
@@ -586,24 +593,7 @@ function App() {
           <Editor document={convert(board)} onClose={() => setEditing(false)} />
         </Suspense>
       )}
-      <header className="site-header">
-        <a href="/" className="brand">
-          <img src="/favicon.svg" width="30" height="30" alt="" /> BoardEject
-        </a>
-        <nav aria-label="Main navigation">
-          <a href="/open">Open archive</a>
-          <a href="/mac-helper">Mac helper</a>
-          <a href="/test-capture">Test a capture ↗</a>
-          <a
-            href="https://github.com/royalpinto007/boardeject"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nav-source"
-          >
-            GitHub ↗
-          </a>
-        </nav>
-      </header>
+      <SiteHeader />
       <main className="landing" id="main-content" tabIndex={-1}>
         <section className="hero product-hero" aria-labelledby="hero-title">
           <div className="hero-copy">
@@ -775,6 +765,42 @@ function App() {
                           y={node.bounds.y}
                           width={node.bounds.width}
                           height={node.bounds.height}
+                          fill={node.appearance.fill}
+                          stroke={node.appearance.stroke}
+                        />
+                      ) : node.kind === "ellipse" ? (
+                        <ellipse
+                          key={node.id}
+                          cx={node.bounds.x + node.bounds.width / 2}
+                          cy={node.bounds.y + node.bounds.height / 2}
+                          rx={node.bounds.width / 2}
+                          ry={node.bounds.height / 2}
+                          fill={node.appearance.fill}
+                          stroke={node.appearance.stroke}
+                        />
+                      ) : node.kind === "diamond" ? (
+                        <polygon
+                          key={node.id}
+                          points={[
+                            [
+                              node.bounds.x + node.bounds.width / 2,
+                              node.bounds.y,
+                            ],
+                            [
+                              node.bounds.x + node.bounds.width,
+                              node.bounds.y + node.bounds.height / 2,
+                            ],
+                            [
+                              node.bounds.x + node.bounds.width / 2,
+                              node.bounds.y + node.bounds.height,
+                            ],
+                            [
+                              node.bounds.x,
+                              node.bounds.y + node.bounds.height / 2,
+                            ],
+                          ]
+                            .map((point) => point.join(","))
+                            .join(" ")}
                           fill={node.appearance.fill}
                           stroke={node.appearance.stroke}
                         />
