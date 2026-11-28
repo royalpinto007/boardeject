@@ -3,9 +3,11 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 // A real HTML entry keeps Cloudflare Pages' clean-URL canonicalization from
 // redirecting a rewrite of /index.html back to the home page.
 const home = readFileSync("dist/index.html", "utf8");
+const topbar = home.match(/<header class="topbar">[\s\S]*?<\/header>/)?.[0];
+if (!topbar) throw new Error("dist/index.html is missing the shared header.");
 const captureFallback = `<!-- static-fallback:start -->
 <div class="static-fallback">
-<header class="static-nav"><a href="/">↗ BoardEject</a><a href="/mac-helper">Get the Mac helper</a></header>
+${topbar}
 <main class="static-page"><p class="static-kicker">Experimental capture tester</p><h1>Test a capture.</h1><p class="static-intro">Choose a file. Get editable Excalidraw. Nothing is uploaded.</p><div class="static-actions"><a href="/mac-helper">Create a capture on Mac</a></div><p>Enable JavaScript to choose a file and review the conversion.</p></main>
 </div>
 <!-- static-fallback:end -->`;
@@ -18,7 +20,7 @@ writeFileSync(
 );
 mkdirSync("dist/samples", { recursive: true });
 const explorerFallback = `<!-- static-fallback:start -->
-<div class="static-fallback"><header class="static-nav"><a class="static-brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="" />BoardEject</a><a href="/mac-helper">Mac helper</a></header><main class="static-page"><p class="static-kicker">Archive Explorer</p><h1>Your board, unpacked.</h1><p>Open a .boardejectarchive to verify it, browse original files, and download assets. Everything stays on your device.</p><p>Enable JavaScript to choose your archive. No Mac or helper required to open an existing archive.</p><a href="/">Create an archive →</a></main></div>
+<div class="static-fallback">${topbar}<main class="static-page"><p class="static-kicker">Archive Explorer</p><h1>Your board, unpacked.</h1><p>Open a .boardejectarchive to verify it, browse original files, and download assets. Everything stays on your device.</p><p>Enable JavaScript to choose your archive. No Mac or helper required to open an existing archive.</p><a href="/">Create an archive →</a></main></div>
 <!-- static-fallback:end -->`;
 writeFileSync(
   "dist/open.html",

@@ -94,12 +94,40 @@ with sync_playwright() as playwright:
             if errors:
                 problems.append(f"{device} {path}: {errors[:3]}")
             page.close()
+        page = context.new_page()
+        # Cloudflare serves this file for unknown paths; vite preview does not.
+        page.goto(BASE + "/404.html", wait_until="load")
+        if not page.locator("header.topbar .brand").count():
+            problems.append(f"{device}: 404 page is missing the shared header")
+        page.close()
+        page = context.new_page()
+        page.goto(BASE + "/test-capture", wait_until="load")
+        page.wait_for_timeout(300)
+        if not page.locator(".topbar a[aria-current='page'][href='/test-capture']").count():
+            problems.append(f"{device}: current page is not marked in the navigation")
+        page.close()
         if width <= 900:
             page = context.new_page()
             page.goto(BASE + "/", wait_until="load")
             page.locator(".topbar-menu summary").click()
             if not page.locator(".topbar-menu nav a").first.is_visible():
                 problems.append(f"{device}: phone menu did not open")
+            page.keyboard.press("Escape")
+            if page.locator(".topbar-menu[open]").count():
+                problems.append(f"{device}: Escape did not close the menu")
+            page.locator(".topbar-menu summary").click()
+            page.mouse.click(width // 2, height - 40)
+            if page.locator(".topbar-menu[open]").count():
+                problems.append(f"{device}: tapping outside did not close the menu")
+            page.close()
+            page = context.new_page()
+            page.goto(BASE + "/privacy", wait_until="load")
+            page.locator(".topbar-menu summary").click()
+            page.locator(".topbar-menu nav a[href='/test-capture']").click()
+            page.wait_for_url("**/test-capture")
+            page.go_back(wait_until="load")
+            if page.locator(".topbar-menu[open]").count():
+                problems.append(f"{device}: static menu stayed open after a link tap")
             page.close()
         context.close()
     browser.close()
