@@ -38,7 +38,7 @@
   "dependencies": {
     "@excalidraw/excalidraw": "0.18.1",
     "fflate": "^0.8.3",
-    "libfreeform": "1.0.0",
+    "libfreeform": "2.1.0",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
