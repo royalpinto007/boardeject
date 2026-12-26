@@ -4,7 +4,25 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      compatible-updates:
+        applies-to: version-updates
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+      security-patches:
+        applies-to: security-updates
+        patterns: ['*']
+        update-types: ['minor', 'patch']
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
+    groups:
+      compatible-updates:
+        applies-to: version-updates
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+      security-patches:
+        applies-to: security-updates
+        patterns: ['*']
+        update-types: ['minor', 'patch']
